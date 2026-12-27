@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/spamguard/__init__.py
+src/spamguard/data.py
+src/spamguard/preprocessing.py
+src/spamguard/vectorization.py
+src/spamguard.egg-info/PKG-INFO
+src/spamguard.egg-info/SOURCES.txt
+src/spamguard.egg-info/dependency_links.txt
+src/spamguard.egg-info/requires.txt
+src/spamguard.egg-info/top_level.txt
+tests/test_data.py
+tests/test_preprocessing.py
