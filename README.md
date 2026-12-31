@@ -89,3 +89,71 @@ python -m pytest -q
 Phase 1 starter implementation is ready. Genuine dataset statistics and
 vectorizer outputs will be produced after the local Kaggle file is added and
 this notebook is executed. No performance metrics are claimed at this stage.
+
+## Phase 2 — Machine Learning Experimentation
+
+### Algorithm comparison
+
+Nine classification algorithms were implemented and evaluated using stratified 5-fold cross-validation.
+
+| Algorithm | Best Cross-Validation Spam F1 |
+|---|---:|
+| SGDClassifier | 94.20% |
+| LinearSVC | 94.09% |
+| MultinomialNB | 93.49% |
+| ComplementNB | 92.25% |
+| Logistic Regression | 91.60% |
+| Random Forest | 89.20% |
+| Decision Tree | 88.16% |
+| BernoulliNB | 86.42% |
+| DummyClassifier | 0.00% |
+
+*These are preliminary, untuned configuration comparisons. The tuned results are documented separately.*
+
+### Selected model
+
+**LinearSVC with TF-IDF features**
+
+- N-gram range: Unigrams and bigrams
+- Minimum document frequency: 2
+- Regularization parameter: C = 10
+- Decision threshold: -0.0772
+- Class weighting: None
+
+### Final test-set evaluation
+
+The selected model was evaluated on an untouched test set of 1,032 SMS messages.
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 98.74% |
+| Spam Precision | 96.75% |
+| Spam Recall | 92.97% |
+| Spam F1-score | 94.82% |
+| ROC-AUC | 99.42% |
+| Average Precision | 98.05% |
+
+Confusion matrix:
+
+| Actual / Predicted | HAM | SPAM |
+|---|---:|---:|
+| HAM | 900 | 4 |
+| SPAM | 9 | 119 |
+
+### Model artifacts
+
+- `models/spamdetector_model.joblib`
+- `models/model_metadata.json`
+
+### Evaluation reports
+
+Detailed model comparisons, metrics and evaluation visualizations are available under `reports/phase2/`.
+
+### Inference architecture
+
+Raw SMS → Text Normalization → TF-IDF → LinearSVC → Decision Threshold → HAM/SPAM.
+
+The complete fitted pipeline and decision threshold are saved together using Joblib.
+
+The decision score is not a calibrated probability.
+

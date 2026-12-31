@@ -1,0 +1,64 @@
+{
+    "project": "SpamDetector",
+    "model_name": "LinearSVC",
+    "created_at_utc": "2026-12-31T07:58:07.982936+00:00",
+    "artifact": "spamdetector_model.joblib",
+    "model_configuration": {
+        "classifier": "LinearSVC",
+        "classifier_parameters": {
+            "classifier__C": 10.0,
+            "classifier__class_weight": null,
+            "vectorizer__min_df": 2,
+            "vectorizer__ngram_range": [
+                1,
+                2
+            ]
+        },
+        "vectorizer": "TfidfVectorizer",
+        "ngram_range": [
+            1,
+            2
+        ],
+        "min_df": 2,
+        "vocabulary_size": 9697,
+        "decision_threshold": -0.07719500155108716,
+        "positive_class": "spam"
+    },
+    "training_information": {
+        "training_samples": 4126,
+        "test_samples": 1032,
+        "random_state": 42,
+        "cross_validation_folds": 5,
+        "best_cv_f1": 0.9425085489470654,
+        "threshold_oof_f1": 0.9451645064800586
+    },
+    "final_test_metrics": {
+        "accuracy": 0.9874031007751938,
+        "spam_precision": 0.967479674796748,
+        "spam_recall": 0.9296875,
+        "spam_f1": 0.9482071713147411,
+        "roc_auc": 0.9941924778761062,
+        "average_precision": 0.9805388791155243
+    },
+    "confusion_matrix": [
+        [
+            900,
+            4
+        ],
+        [
+            9,
+            119
+        ]
+    ],
+    "inference_benchmark": {
+        "batch_samples": 1032,
+        "batch_seconds": 0.188046,
+        "amortized_ms_per_message": 0.1822,
+        "note": "Single batch measurement; not individual request latency."
+    },
+    "environment": {
+        "python": "3.14.2",
+        "scikit_learn": "1.10.0",
+        "joblib": "1.6.0"
+    }
+}
