@@ -1,5 +1,12 @@
 # 🛡️ SpamDetector
 
+## 🌐 Live Demo
+
+Try SpamDetector here:
+
+https://spamdetector-apexsm.streamlit.app/
+
+
 ### End-to-End SMS Spam Classification Using NLP and Machine Learning
 
 SpamDetector is a machine learning application that classifies SMS messages as **SPAM** or **HAM (legitimate)** using Natural Language Processing and Scikit-learn.
